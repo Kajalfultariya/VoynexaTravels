@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS destinations(
+ id SERIAL PRIMARY KEY, name TEXT NOT NULL, country TEXT NOT NULL, description TEXT NOT NULL,
+ image_url TEXT DEFAULT '', price INT NOT NULL CHECK(price>=0),
+ months INT[] DEFAULT '{}', tags TEXT[] DEFAULT '{}');
+CREATE TABLE IF NOT EXISTS guides(
+ id SERIAL PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS enquiries(
+ id SERIAL PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL,
+ phone TEXT, details JSONB NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS users(
+ id SERIAL PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
+ role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('user','admin')), created_at TIMESTAMPTZ DEFAULT now());

@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@theme { --font-sans: 'Poppins', sans-serif; --color-brand: #764ba2; --color-deep: #2d2350; --color-sun: #ffb627; }
+@layer components {
+ .field { @apply w-full rounded-lg border border-slate-300 bg-white p-3 text-slate-900; }
+ .btn { @apply inline-block rounded-full bg-sun px-6 py-3 font-semibold text-deep hover:brightness-95; }
+ .wrap { @apply mx-auto max-w-6xl px-4 py-12; }
+}
+.brand-bg { background: linear-gradient(135deg, #667eea, #764ba2); }
+.shell { margin-inline: auto; max-width: 1320px; padding-inline: 1rem; }
+nav a.active { font-weight: 700; }
+nav a:focus:not(:focus-visible), nav button:focus:not(:focus-visible) { outline: none; }
+button:not(:disabled), select, summary, [role="button"] { cursor: pointer; }
+body { overflow-x: hidden; }
+
+/* Hero animation */
+main > section.brand-bg { position: relative; overflow: hidden; isolation: isolate; background-size: 200% 200%; animation: shift 10s ease-in-out infinite alternate; }
+main > section.brand-bg::before, main > section.brand-bg::after { content: ""; position: absolute; z-index: -1; width: 22rem; height: 22rem; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgb(255 255 255 / .22), transparent 70%); animation: drift 9s ease-in-out infinite alternate; }
+main > section.brand-bg::before { top: -7rem; left: -5rem; }
+main > section.brand-bg::after { bottom: -9rem; right: -5rem; animation-delay: -4s; }
+main > section.brand-bg > * { animation: rise .8s ease-out backwards; }
+main > section.brand-bg > :nth-child(2) { animation-delay: .15s; }
+main > section.brand-bg > :nth-child(3) { animation-delay: .3s; }
+main > section.brand-bg > :nth-child(4) { animation-delay: .45s; }
+main > section.brand-bg > :nth-child(5) { animation-delay: .6s; }
+
+/* Floating button effects */
+button[aria-label="Plan by season"], button[aria-label="Plan by season"] + button, a[aria-label="Chat on WhatsApp"] { transition: translate .25s, scale .25s, box-shadow .25s, filter .25s; }
+button[aria-label="Plan by season"] { animation: ring-purple 2s infinite; }
+button[aria-label="Plan by season"]:hover { scale: 1.12; filter: brightness(1.12); }
+button[aria-label="Plan by season"] svg { transition: rotate .25s; }
+button[aria-label="Plan by season"]:hover svg { rotate: -12deg; }
+button[aria-label="Plan by season"] + button:hover { translate: 4px -2px; box-shadow: 0 12px 24px rgb(118 75 162 / .35); }
+a[aria-label="Chat on WhatsApp"] { animation: ring-green 2s infinite; }
+a[aria-label="Chat on WhatsApp"]:hover { scale: 1.12; filter: brightness(1.08); }
+
+@keyframes shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes drift { to { translate: 3rem 2rem; scale: 1.2; } }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes ring-purple { from { box-shadow: 0 0 0 0 rgb(102 126 234 / .55); } 70%, to { box-shadow: 0 0 0 14px rgb(102 126 234 / 0); } }
+@keyframes ring-green { from { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } 70%, to { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Home hero (ported from the original site) */
+.hero-section { position: relative; display: flex; align-items: center; justify-content: center; min-height: 640px; padding: 4rem 1rem; overflow: hidden; isolation: isolate; color: #fff; text-align: center;
+  background: linear-gradient(135deg, rgba(102,126,234,.93), rgba(118,75,162,.93)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600') center / cover; }
+.hero-blob { position: absolute; z-index: 0; pointer-events: none; will-change: transform; transition: transform .15s ease-out; }
+.hero-blob-inner { width: 100%; height: 100%; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.hero-blob-1 { top: -120px; left: -80px; width: 420px; height: 420px; }
+.hero-blob-1 .hero-blob-inner { background: radial-gradient(circle, #a6b1f5, transparent 70%); animation: blob-drift-1 16s ease-in-out infinite; }
+.hero-blob-2 { bottom: -140px; right: -60px; width: 380px; height: 380px; }
+.hero-blob-2 .hero-blob-inner { background: radial-gradient(circle, #c9a6f5, transparent 70%); animation: blob-drift-2 20s ease-in-out infinite; }
+.hero-blob-3 { top: 40%; left: 60%; width: 260px; height: 260px; }
+.hero-blob-3 .hero-blob-inner { background: radial-gradient(circle, #fff, transparent 70%); opacity: .18; animation: blob-drift-3 13s ease-in-out infinite; }
+@keyframes blob-drift-1 { 50% { transform: translate(60px, 40px) scale(1.15); } }
+@keyframes blob-drift-2 { 50% { transform: translate(-50px, -30px) scale(1.1); } }
+@keyframes blob-drift-3 { 50% { transform: translate(-40px, 30px) scale(1.3); opacity: .3; } }
+.hero-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-particle { position: absolute; bottom: -10px; left: var(--left); width: var(--size); height: var(--size); border-radius: 50%; background: rgb(255 255 255 / .75); box-shadow: 0 0 6px rgb(255 255 255 / .6); animation: particle-rise var(--duration) var(--delay) linear infinite; }
+@keyframes particle-rise { 0% { transform: translate(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .5; } 100% { transform: translate(var(--drift), -560px); opacity: 0; } }
+.hero-content { position: relative; z-index: 2; max-width: 1320px; }
+.hero-section h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; margin-bottom: 1.5rem; text-shadow: 2px 2px 10px rgb(0 0 0 / .3); }
+.hero-word { display: inline-block; opacity: 0; transform: translateY(30px); filter: blur(6px); animation: word-reveal .7s cubic-bezier(.22, 1, .36, 1) var(--wd) forwards; }
+.hero-word.accent { background: linear-gradient(90deg, #fff, #e4d9ff 45%, #fff 90%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: word-reveal .7s cubic-bezier(.22, 1, .36, 1) var(--wd) forwards, shimmer-text 4s linear 1.2s infinite; }
+@keyframes word-reveal { to { opacity: 1; transform: none; filter: none; } }
+@keyframes shimmer-text { to { background-position: 200% center; } }
+.hero-section p { font-size: 1.3rem; margin-bottom: 2rem; text-shadow: 1px 1px 5px rgb(0 0 0 / .3); }
+.fade-in-up { animation: fadeInUp .8s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } }
+.btn-explore { position: relative; display: inline-block; padding: 15px 40px; border-radius: 50px; background: #fff; color: #667eea; font-size: 1.1rem; font-weight: 600; box-shadow: 0 5px 20px rgb(0 0 0 / .2); transition: transform .3s, box-shadow .3s, color .3s; }
+.btn-explore::before { content: ''; position: absolute; inset: -3px; z-index: -1; border-radius: 50px; opacity: 0; transition: opacity .3s; background: linear-gradient(90deg, #fff, #c9a6f5, #a6b1f5, #fff); background-size: 300% auto; animation: shimmer-text 3s linear infinite; }
+.btn-explore:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgb(0 0 0 / .3); color: #764ba2; }
+.btn-explore:hover::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-word { opacity: 1; transform: none; filter: none; } }
+
+/* Flights header (ported from the original site) */
+.flights-header { position: relative; overflow: hidden; isolation: isolate; padding: 3.5rem 0 5rem; text-align: center; color: #fff; background: linear-gradient(135deg, #667eea, #764ba2); }
+@media (min-width: 640px) { .flights-header { padding: 4.5rem 0 6rem; } }
+.flights-header::before, .flights-header::after { content: ''; position: absolute; z-index: 0; border-radius: 50%; filter: blur(50px); pointer-events: none; }
+.flights-header::before { width: 320px; height: 320px; top: -150px; left: -70px; background: radial-gradient(circle, rgb(255 255 255 / .2), transparent 70%); }
+.flights-header::after { width: 280px; height: 280px; bottom: -140px; right: -60px; background: radial-gradient(circle, rgb(255 255 255 / .15), transparent 70%); }
+.grad-text { color: #667eea; }
+
+/* Partner flight widget: never wider than its box, readable on phones */
+.tp-box { width: 100%; max-width: 100%; overflow-x: clip; }
+.tp-box > * { max-width: 100%; }
+.tp-box input, .tp-box select { font-size: 16px; } /* stops iOS zooming into fields */
+@media (max-width: 639px) { .tp-box { margin-inline: auto; } }
+.chat-now { display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px; border-radius: 8px; background: #198754; color: #fff; font-weight: 500; animation: ring-green 2s infinite; transition: scale .25s, filter .25s; }
+.chat-now:hover, .chat-now:focus-visible { scale: 1.08; filter: brightness(1.1); }
+/* Hover effect on the top navigation tabs */
+header nav > div > :is(a, button) { padding: 6px 12px; margin: -6px -12px; transition: translate .25s, scale .25s; }
+header nav > div > :is(a, button):hover, header nav > div > :is(a, button):focus-visible { translate: 0 -3px; scale: 1.06; }
+header nav > div > :is(a, button):active { translate: 0 0; scale: .97; }
