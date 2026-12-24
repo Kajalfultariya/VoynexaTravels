@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Literal
 from psycopg.types.json import Jsonb
 from fastapi import FastAPI, Depends
@@ -6,6 +7,9 @@ from db import q, init_db, pool
 from auth import router, admin
 
 app = FastAPI(title="voynexa API")
+# Website addresses allowed to call this API from the browser
+app.add_middleware(CORSMiddleware, allow_origins=["https://www.voynexa.com", "https://voynexa.com"],
+                   allow_methods=["*"], allow_headers=["*"])
 app.include_router(router)
 
 @app.on_event("startup")
