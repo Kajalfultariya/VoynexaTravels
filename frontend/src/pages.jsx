@@ -94,6 +94,14 @@ function tidyWidget(el) {
   const leaves = [...el.querySelectorAll('*')].filter(n => /^powered by\b/i.test(text(n)) && text(n).length < 40 && ![...n.children].some(c => /^powered by\b/i.test(text(c))))
   const seen = new Set()
   leaves.forEach(n => { const k = text(n).toLowerCase(); seen.has(k) ? (n.style.display = 'none') : seen.add(k) })
+  // The widget's own trending block repeats our cards, so hide it (never the search form).
+  const heads = [...el.querySelectorAll('*')].filter(n => !n.children.length && /^(trending|popular) (destinations|directions)$/i.test(text(n)))
+  heads.forEach(head => {
+    for (let box = head.parentElement; box && box !== el; box = box.parentElement) {
+      if (box.querySelector('input, select, form')) break
+      if (box.querySelectorAll('img, a, button, [style*="background-image"]').length >= 3) { box.style.display = 'none'; break }
+    }
+  })
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
   for (let t = walker.nextNode(); t; t = walker.nextNode()) {
     if (!/couldn.t find your trip/i.test(t.nodeValue)) continue
@@ -131,7 +139,7 @@ function Trending() {
     setTimeout(() => document.getElementById('flight-enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
   }
   return (
-    <div className="mt-3 rounded-lg bg-[#7a76c8] p-3 sm:mt-4 sm:p-6">
+    <div className="rounded-lg bg-[#7a76c8] p-3 sm:p-6">
       <h2 className="mb-5 text-center text-xl font-bold text-white sm:text-2xl">Trending Destinations</h2>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {TRENDING.map(([city, file], i) => (
@@ -215,8 +223,7 @@ export function Flights() {
     </section>
     <section className="bg-gradient-to-b from-[#f7f6fb] to-white pb-20">
       <div className="shell">
-        <div className="relative z-10 -mx-3 -mt-10 rounded-xl bg-white p-2 shadow-[0_20px_50px_rgb(40_25_80/.15)] sm:mx-auto sm:-mt-14 sm:max-w-[1140px] sm:rounded-[20px] sm:p-8"><FlightWidget /></div>
-        <p className="mx-auto mt-5 flex max-w-[1140px] items-center justify-center gap-1.5 text-center text-sm text-[#7a7a8c]"><FaInfoCircle className="shrink-0 text-[#a6b1f5]" />You'll search and book with our trusted travel partner. Voynexa may earn a small commission at no extra cost to you.</p>
+        <div className="relative z-10 -mx-3 -mt-10 rounded-xl bg-white p-2 shadow-[0_20px_50px_rgb(40_25_80/.15)] sm:mx-auto sm:-mt-14 sm:max-w-[1140px] sm:rounded-[20px] sm:p-8"><Trending />{/* flight search hidden: use <FlightWidget /> here to restore it */}</div>
         <div className="mx-auto mt-14 grid max-w-[900px] gap-6 text-center sm:grid-cols-3">
           {[[FaTags, 'Best Price Search', 'Compares hundreds of airlines and agencies in seconds'], [FaShieldAlt, 'Secure Booking', 'Your booking is handled by a trusted, established partner'], [FaHeadset, 'Need Help?', "Reach us on WhatsApp and we'll help plan your trip"]].map(([Icon, h, t]) =>
             <div key={h} className="p-4"><Icon className="grad-text mx-auto mb-3 text-3xl" /><h4 className="mb-1 font-semibold text-[#333]">{h}</h4><p className="text-sm text-[#777]">{t}</p></div>)}
