@@ -95,3 +95,7 @@ a[aria-label="Chat on WhatsApp"]:hover { scale: 1.12; filter: brightness(1.08); 
 header nav > div > :is(a, button) { padding: 6px 12px; margin: -6px -12px; transition: translate .25s, scale .25s; }
 header nav > div > :is(a, button):hover, header nav > div > :is(a, button):focus-visible { translate: 0 -3px; scale: 1.06; }
 header nav > div > :is(a, button):active { translate: 0 0; scale: .97; }
+/* No border box around the navigation tabs; keyboard focus still shows as the lift effect above */
+header nav a:focus, header nav a:focus-visible, header nav > div > button:focus, header nav > div > button:focus-visible { outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+/* Larger navigation tab labels */
+header nav > div > :is(a, button) { font-size: 1.2rem; }
