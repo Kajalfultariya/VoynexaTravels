@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import { api } from './lib'
 
 const Ctx = createContext()
@@ -27,12 +28,13 @@ export function AuthProvider({ children }) {
 export function AdminOnly({ children }) {
   const { user, loading } = useAuth()
   if (loading) return <p className="wrap">Loading…</p>
-  if (!user) return <Navigate to="/login" replace />
+  if (!user) return <Login admin />
   return user.role === 'admin' ? children : <p className="wrap">This page is for admins.</p>
 }
 
-export function Login() {
+export function Login({ admin = false }) {
   const [mode, setMode] = useState('login')
+  const [showPassword, setShowPassword] = useState(false)
   const [msg, setMsg] = useState('')
   const { signIn } = useAuth()
   const go = useNavigate()
@@ -46,13 +48,19 @@ export function Login() {
   const register = mode === 'register'
   return (
     <form onSubmit={submit} className="wrap grid max-w-md gap-3">
-      <h1 className="text-3xl font-extrabold">{register ? 'Create account' : 'Log in'}</h1>
+      <h1 className="text-3xl font-extrabold">{admin ? 'Admin Login' : register ? 'Create account' : 'Log in'}</h1>
       {register && <input className="field" name="name" placeholder="Full name" required />}
       <input className="field" name="email" type="email" placeholder="Email" required />
-      <input className="field" name="password" type="password" placeholder="Password" minLength={register ? 8 : undefined} required />
-      <button className="btn">{register ? 'Create account' : 'Log in'}</button>
-      <button type="button" className="underline" onClick={() => { setMode(register ? 'login' : 'register'); setMsg('') }}>
-        {register ? 'I already have an account' : 'Create a new account'}
+      <div className="relative">
+        <input className="field pe-12" name="password" type={showPassword ? 'text' : 'password'} placeholder="Password" minLength={register ? 8 : undefined} required />
+        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}
+          className="absolute inset-y-0 end-3 flex items-center text-slate-500 hover:text-slate-800">
+          {showPassword ? <FaEyeSlash /> : <FaEye />}
+        </button>
+      </div>
+      <button className="btn">{register ? 'Create Account' : 'Log In'}</button>
+      <button type="button" className={register ? 'underline' : 'hidden'} onClick={() => { setMode(register ? 'login' : 'register'); setMsg('') }}>
+        {register ? 'I Already Have An Account' : 'Create A New Account'}
       </button>
       <p role="alert">{msg}</p>
     </form>

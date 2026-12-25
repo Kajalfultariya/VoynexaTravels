@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { FaCompass, FaCalendarCheck, FaTimes, FaArrowRight, FaMapMarkedAlt, FaHeadset, FaTags, FaPaperPlane, FaPlane, FaInfoCircle, FaShieldAlt, FaPlaneDeparture, FaSpinner, FaWhatsapp, FaPhoneAlt, FaEnvelope, FaClock, FaLock } from 'react-icons/fa'
+import { FaGlobe, FaCompass, FaCalendarCheck, FaTimes, FaArrowRight, FaMapMarkedAlt, FaHeadset, FaTags, FaPaperPlane, FaPlane, FaInfoCircle, FaShieldAlt, FaPlaneDeparture, FaSpinner, FaWhatsapp, FaPhoneAlt, FaEnvelope, FaClock, FaLock } from 'react-icons/fa'
 import { api, useApi, Cards, EnquiryForm, TAGS } from './lib'
+import { useAuth } from './auth'
 
 const Page = ({ title, children }) => <section className="wrap"><h1 className="mb-6 text-4xl font-extrabold">{title}</h1>{children}</section>
 
 function Hero({ title, text, children }) {
   return (
     <section className="brand-bg px-4 py-12 text-center md:py-20 text-white">
-      <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-2 text-sm font-semibold"><FaCompass className="text-[#ffd166]" />Handpicked Destinations</span>
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-2 text-sm font-semibold"><FaCompass className="text-[#e8c766]" />Handpicked Destinations</span>
       <h1 className="mt-7 text-3xl font-bold drop-shadow-lg sm:text-4xl md:text-[3.2rem]">{title}</h1>
-      <div className="mx-auto my-5 h-1 w-[70px] rounded bg-gradient-to-r from-[#ffd166] to-white" />
+      <div className="mx-auto my-5 h-1 w-[70px] rounded bg-gradient-to-r from-[#e8c766] to-white" />
       <p className="mx-auto max-w-xl text-lg text-white/90">{text}</p>
       {children}
     </section>
@@ -38,9 +39,9 @@ function HomeHero() {
       {[1, 2, 3].map(n => <div key={n} className={`hero-blob hero-blob-${n}`}><div className="hero-blob-inner" /></div>)}
       <div className="hero-particles" aria-hidden="true">{particles.map((st, i) => <span key={i} className="hero-particle" style={st} />)}</div>
       <div className="hero-content">
-        <h1>{['Explore', 'the', 'World', 'with', 'Voynexa'].map((w, i) =>
-          <span key={w}><span className={`hero-word${w === 'Voynexa' ? ' accent' : ''}`} style={{ '--wd': i * 0.12 + 's' }}>{w}</span>{' '}</span>)}</h1>
-        <p className="fade-in-up">Discover breathtaking destinations, create unforgettable memories</p>
+        <h1>{['Every', 'journey.', 'Extraordinary.'].map((w, i) =>
+          <span key={w}><span className={`hero-word${w === 'Extraordinary.' ? ' accent' : ''}`} style={{ '--wd': i * 0.12 + 's' }}>{w}</span>{' '}</span>)}</h1>
+        <p className="fade-in-up">From your first flight to your next unforgettable escape, we help you plan travel that feels truly yours.</p>
         <Link to="/destinations" className="btn-explore fade-in-up">Explore Destinations <FaArrowRight className="ms-2 inline" /></Link>
       </div>
     </section>
@@ -59,13 +60,13 @@ export function Home() {
       {title('Why Choose Voynexa?', 'Your journey, our passion')}
       <div className="grid gap-6 text-center md:grid-cols-3">
         {[[FaMapMarkedAlt, 'Handpicked Destinations', "Carefully curated travel experiences to the world's most beautiful places"], [FaHeadset, '24/7 Support', 'Our travel experts are always here to help you plan your perfect trip'], [FaTags, 'Best Prices', 'Competitive pricing with no hidden fees, guaranteed best value']].map(([Icon, h, t]) =>
-          <div key={h} className="p-8"><Icon className="mx-auto mb-4 text-5xl text-[#667eea]" /><h3 className="mb-3 text-xl font-semibold">{h}</h3><p>{t}</p></div>)}
+          <div key={h} className="p-8"><Icon className="mx-auto mb-4 text-5xl text-[#9a7416]" /><h3 className="mb-3 text-xl font-semibold">{h}</h3><p>{t}</p></div>)}
       </div>
     </div></section>
     <section className="shell py-16 text-center">
       <h2 className="mb-4 text-3xl font-bold">Ready to Start Your Journey?</h2>
       <p className="mb-6 text-xl">Contact us today and let's plan your dream vacation</p>
-      <Link to="/contact" className="btn-explore">Get in Touch <FaPaperPlane className="ms-2 inline" /></Link>
+      <Link to="/contact" className="btn-explore">Get In Touch <FaPaperPlane className="ms-2 inline" /></Link>
     </section>
   </>)
 }
@@ -77,9 +78,9 @@ export function Destinations() {
   return (<>
     <Hero title="All Destinations" text="Choose your next adventure from our collection of amazing places" />
     <div className="shell py-16">
-      {name && <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:justify-between rounded-lg border-s-4 border-[#764ba2] bg-[#eeebf7] px-4 py-4 sm:px-8 sm:py-6">
-        <span className="flex items-center gap-2"><FaCalendarCheck />Showing best destinations for <b className="text-[#764ba2]">{name}</b></span>
-        <button onClick={() => setParams({})} className="flex items-center gap-1 font-semibold text-[#667eea]"><FaTimes />Clear filter</button>
+      {name && <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:justify-between rounded-lg border-s-4 border-[#14213d] bg-[#f7f1e1] px-4 py-4 sm:px-8 sm:py-6">
+        <span className="flex items-center gap-2"><FaCalendarCheck />Showing best destinations for <b className="text-[#14213d]">{name}</b></span>
+        <button onClick={() => setParams({})} className="flex items-center gap-1 font-semibold text-[#9a7416]"><FaTimes />Clear Filter</button>
       </div>}
       <Cards key={query} path={'/destinations?' + query} />
       <h2 className="mb-4 mt-12 text-2xl font-bold">Ask about a trip</h2>
@@ -139,16 +140,16 @@ function Trending() {
     setTimeout(() => document.getElementById('flight-enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
   }
   return (
-    <div className="rounded-lg bg-[#7a76c8] p-3 sm:p-6">
+    <div className="rounded-lg bg-[#9a7416] p-3 sm:p-6">
       <h2 className="mb-5 text-center text-xl font-bold text-white sm:text-2xl">Trending Destinations</h2>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {TRENDING.map(([city, file], i) => (
-          <button key={city} onClick={() => pick(city)} className={`group relative h-64 overflow-hidden rounded-lg bg-[#7a76c8] text-start text-white sm:h-80 ${i === 1 ? 'col-span-2' : ''}`}>
+          <button key={city} onClick={() => pick(city)} className={`group relative h-64 overflow-hidden rounded-lg bg-[#9a7416] text-start text-white sm:h-80 ${i === 1 ? 'col-span-2' : ''}`}>
             <img src={`/trending/${file}.jpg`} alt="" loading="lazy" onError={e => { e.currentTarget.style.display = 'none' }} className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
             <span className="absolute inset-x-4 bottom-4">
               <span className="block text-2xl font-bold sm:text-3xl">{city}</span>
-              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur sm:text-sm">Enquire for best fare <FaArrowRight className="text-[10px]" /></span>
+              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur sm:text-sm">Send Enquiry for Best Fare <FaArrowRight className="text-[10px]" /></span>
             </span>
           </button>
         ))}
@@ -178,7 +179,7 @@ function FlightEnquiry() {
       setState({ sending: false, msg: 'Thank you! We will get back to you with a better fare soon.' })
     } catch (err) { setState({ sending: false, msg: err.message }) }
   }
-  const input = 'w-full rounded-[10px] border-2 border-[#e5e5f0] px-3.5 py-2.5 outline-none focus:border-[#667eea] focus:ring-4 focus:ring-[#667eea]/15'
+  const input = 'w-full rounded-[10px] border-2 border-[#e5e5f0] px-3.5 py-2.5 outline-none focus:border-[#9a7416] focus:ring-4 focus:ring-[#9a7416]/15'
   const label = 'mb-1.5 block text-sm font-semibold text-[#444]'
   return (
     <div id="flight-enquiry" className="mx-auto mt-12 max-w-[1140px]">
@@ -187,8 +188,8 @@ function FlightEnquiry() {
           <h3 className="mb-1 flex items-center gap-2 text-xl font-bold"><FaTags />Didn't find a cheap enough flight?</h3>
           <p className="max-w-[480px] text-white/85">Tell us your route and dates - our team will hunt down a better fare for you, no extra charge.</p>
         </div>
-        <button onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 py-3.5 font-bold text-[#667eea] transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto">
-          <FaPlaneDeparture />Get a Cheaper Flight</button>
+        <button onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 py-3.5 font-bold text-[#9a7416] transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto">
+          <FaPlaneDeparture />Get A Cheaper Flight</button>
       </div>
       {open && (
         <form ref={form} onSubmit={submit} className="mt-5 grid gap-4 rounded-[20px] bg-white p-5 shadow-xl sm:p-8 md:grid-cols-6">
@@ -204,7 +205,7 @@ function FlightEnquiry() {
           <label className={`md:col-span-6 ${label}`}>Anything else? (preferred airline, timing, budget...)<textarea name="message" rows="2" maxLength={1000} className={`${input} mt-1.5 font-normal`} /></label>
           <div className="md:col-span-6">
             <button disabled={state.sending} className="brand-bg inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70">
-              {state.sending ? <><FaSpinner className="animate-spin" />Sending...</> : <><FaPaperPlane />Find Me a Cheaper Flight</>}</button>
+              {state.sending ? <><FaSpinner className="animate-spin" />Sending...</> : <><FaPaperPlane />Find Me A Cheaper Flight</>}</button>
             <p role="status" className="mt-3">{state.msg}</p>
           </div>
         </form>
@@ -216,7 +217,7 @@ export function Flights() {
   return (<>
     <section className="flights-header">
       <div className="relative z-10 mx-auto max-w-[1320px] px-4">
-        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-[18px] py-1.5 text-[.82rem] font-semibold backdrop-blur"><FaPlane className="text-[#ffd166]" />Compare &amp; Book</span>
+        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-[18px] py-1.5 text-[.82rem] font-semibold backdrop-blur"><FaPlane className="text-[#e8c766]" />Compare &amp; Book</span>
         <h1 className="mb-3 text-3xl font-bold [text-shadow:0_3px_14px_rgb(0_0_0/.25)] sm:text-[2.9rem]">Search Flights</h1>
         <p className="mx-auto max-w-[560px] text-lg text-white/90">Find the best flight deals across hundreds of airlines, powered by our trusted booking partner</p>
       </div>
@@ -247,8 +248,8 @@ const SELECTS = {
 const box = 'mt-2 w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-normal'
 
 const Field = ({ label, hint, required, wide, children }) => <label className={`block font-medium ${wide}`}>{label}{required && <span className="text-red-500"> *</span>}{children}{hint && <span className="mt-1 block text-sm font-normal text-slate-500">{hint}</span>}</label>
-const Group = ({ title, children }) => <fieldset className="mt-8"><legend className="w-full border-b-2 border-[#eeebf7] pb-2 text-lg font-semibold text-[#667eea]">{title}</legend><div className="mt-5 grid gap-5 sm:grid-cols-6">{children}</div></fieldset>
-const Info = ({ icon: Icon, title, children }) => <div className="mt-7 flex gap-4"><Icon className="mt-1 shrink-0 text-2xl text-[#667eea]" /><div className="min-w-0 break-words"><h3 className="mb-2 text-xl font-semibold">{title}</h3>{children}</div></div>
+const Group = ({ title, children }) => <fieldset className="mt-8"><legend className="w-full border-b-2 border-[#f7f1e1] pb-2 text-lg font-semibold text-[#9a7416]">{title}</legend><div className="mt-5 grid gap-5 sm:grid-cols-6">{children}</div></fieldset>
+const Info = ({ icon: Icon, title, children }) => <div className="mt-7 flex gap-4"><Icon className="mt-1 shrink-0 text-2xl text-[#9a7416]" /><div className="min-w-0 break-words"><h3 className="mb-2 text-xl font-semibold">{title}</h3>{children}</div></div>
 
 export function Contact() {
   const [params] = useSearchParams()
@@ -256,9 +257,9 @@ export function Contact() {
   const [busy, setBusy] = useState(false)
   const [count, setCount] = useState(0)
   const env = import.meta.env
-  const phone = env.VITE_PHONE || '+919725817550'
-  const mail = (env.VITE_EMAIL || 'travelwithvoynexa@gmail.com').trim()
-  const wa = `https://wa.me/${env.VITE_WHATSAPP || '919725817550'}?text=${encodeURIComponent("Hi Voynexa, I'm interested in planning a trip")}`
+  const phone = env.VITE_PHONE || '+917600701956'
+  const mail = (env.VITE_EMAIL || 'info@voynexa.com').trim()
+  const wa = `https://wa.me/${env.VITE_WHATSAPP || '917600701956'}?text=${encodeURIComponent("Hi Voynexa, I'm interested in planning a trip")}`
   const today = new Date().toLocaleDateString('en-CA')
 
   async function submit(e) {
@@ -308,7 +309,7 @@ export function Contact() {
             <span className="block text-end text-sm font-normal text-slate-400">{count} / 1000</span>
           </Field>
         </Group>
-        <button disabled={busy} className="brand-bg mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-lg font-semibold text-white disabled:opacity-60"><FaPaperPlane />{busy ? 'Submitting your inquiry…' : 'Submit Inquiry'}</button>
+        <button disabled={busy} className="brand-bg mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-lg font-semibold text-white disabled:opacity-60"><FaPaperPlane />{busy ? 'Submitting Your Enquiry…' : 'Submit Enquiry'}</button>
         <p role="status" className="mt-3 text-center font-medium">{msg}</p>
         <p className="mt-2 text-center text-slate-500"><FaLock className="me-2 inline" />Your information is safe and will only be used to plan your trip</p>
       </form>
@@ -316,6 +317,7 @@ export function Contact() {
         <h2 className="text-2xl font-semibold">Get in Touch</h2>
         <Info icon={FaPhoneAlt} title="Phone"><a href={`tel:${phone}`}>{phone}</a></Info>
         <Info icon={FaEnvelope} title="Email"><a href={`mailto:${mail}`}>{mail}</a></Info>
+        <Info icon={FaGlobe} title="Website"><a href="https://www.voynexa.com">www.voynexa.com</a></Info>
         <Info icon={FaWhatsapp} title="WhatsApp">
           <p className="mb-5">Chat with us instantly</p>
           <a href={wa} target="_blank" rel="noopener noreferrer" className="chat-now"><FaWhatsapp className="text-2xl" />Chat Now</a>
@@ -330,10 +332,28 @@ export function Contact() {
 }
 export const Legal = ({ title }) => <Page title={title}><p>Add your own {title.toLowerCase()} text here before launch.</p></Page>
 
+// One [label, value] pair per line, with empty values left out
+function detailLines(details = {}) {
+  const label = k => (k === 'num_people' ? 'Travellers' : k[0].toUpperCase() + k.slice(1).replace('_', ' '))
+  return Object.entries(details).flatMap(([key, value]) => {
+    if (!value) return []
+    // The home page form packs several "Label: value" lines into "details"
+    if (key === 'details') return String(value).split('\n').map(line => {
+      const [k, ...rest] = line.split(': ')
+      return rest.length ? [k, rest.join(': ')] : ['Note', line]
+    })
+    return [[label(key), String(value)]]
+  })
+}
 export function Admin() {
   const [rows, setRows] = useState([])
-  const [msg, setMsg] = useState('')
-  const load = () => api('/admin/enquiries').then(r => { setRows(r); setMsg(`${r.length} enquiries`) }).catch(e => setMsg(e.message))
+  const [msg, setMsg] = useState('Loading enquiries…')
+  const { logout } = useAuth()
+  useEffect(() => {
+    api('/admin/enquiries')
+      .then(r => { setRows(r); setMsg(`${r.length} ${r.length === 1 ? 'Enquiry' : 'Enquiries'}`) })
+      .catch(e => setMsg(e.message))
+  }, [])
   async function add(e, type) {
     e.preventDefault()
     const form = e.target, d = Object.fromEntries(new FormData(form))
@@ -345,12 +365,38 @@ export function Admin() {
     try { await api('/admin/' + type, d); form.reset(); setMsg('Saved') } catch (err) { setMsg(err.message) }
   }
   const inputs = names => names.map(n => <input key={n} name={n} placeholder={n} className="field" required={n !== 'image_url'} />)
-  return <Page title="Admin">
-    <button className="btn" onClick={load}>Load enquiries</button>
-    <p role="status" className="my-4">{msg}</p>
+  return <section className="mx-auto w-full max-w-[100rem] px-4 py-12 sm:px-8 lg:px-[60px]">
+    <div className="mb-6 flex items-center justify-between">
+      <h1 className="text-4xl font-extrabold">Admin</h1>
+      <button type="button" className="btn" onClick={logout}>Log Out</button>
+    </div>
+    <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+    <div>
     <form onSubmit={e => add(e, 'destinations')} className="mb-8 grid gap-3">{inputs(['name', 'country', 'description', 'image_url', 'price', 'months', 'tags'])}
-      <small>months: 1,2,12. tags: {TAGS.join(', ')}</small><button className="btn">Add destination</button></form>
-    <form onSubmit={e => add(e, 'guides')} className="mb-8 grid gap-3">{inputs(['title', 'body'])}<button className="btn">Add guide</button></form>
-    {rows.map(r => <div key={r.id} className="break-words border-b py-3"><b>{r.kind}: {r.name}</b> {r.email} {r.phone}<pre className="whitespace-pre-wrap text-sm">{JSON.stringify(r.details)}</pre></div>)}
-  </Page>
+      <small>
+        <span className="block"><strong>Available months:</strong> enter numbers separated by commas (1 = January, 12 = December).</span>
+        <span className="block"><strong>Travel tags:</strong> {TAGS.join(', ')}.</span>
+      </small><button className="btn">Add Destination</button></form>
+    <form onSubmit={e => add(e, 'guides')} className="mb-8 grid gap-3">{inputs(['title', 'body'])}<button className="btn">Add Guide</button></form>
+    </div>
+    <div className="min-w-0">
+    <p role="status" className="my-4 text-right text-xl font-bold text-[#10153f]">{msg}</p>
+    {rows.length > 0 && <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white">
+      <table className="w-full min-w-[48rem] table-fixed border-collapse text-left text-sm">
+        <colgroup>
+          <col className="w-[8%]" /><col className="w-[17%]" /><col className="w-[27%]" /><col className="w-[16%]" /><col className="w-[32%]" />
+        </colgroup>
+        <thead className="bg-[#10153f] text-white"><tr>{['Type', 'Name', 'Email', 'Phone', 'Details'].map(h => <th key={h} className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
+        <tbody>{rows.map(r => <tr key={r.id} className="border-t border-slate-200 align-top even:bg-slate-50">
+          <td className="px-3 py-3 capitalize">{r.kind}</td>
+          <td className="px-3 py-3 font-semibold">{r.name}</td>
+          <td className="break-all px-3 py-3">{r.email}</td>
+          <td className="whitespace-nowrap px-3 py-3">{r.phone}</td>
+          <td className="px-3 py-3">{detailLines(r.details).map(([k, v], i) => <div key={i}><b>{k}:</b> {v}</div>)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    </div>
+    </div>
+  </section>
 }
