@@ -101,7 +101,7 @@ header nav a:focus, header nav a:focus-visible, header nav > div > button:focus,
 header nav > div > :is(a, button) { font-size: 1.2rem; }
 
 /* Larger text on the other pages */
-html { font-size: 112.5%; }
+html { font-size: 107%; }
 
 /* Title Case on every button */
 button:not(.service):not(.dest), .btn, .cta, .cap, [class*="btn-"], .vx .service .action, .vx .dest b { text-transform: capitalize; }

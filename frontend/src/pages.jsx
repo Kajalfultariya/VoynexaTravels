@@ -334,7 +334,7 @@ export const Legal = ({ title }) => <Page title={title}><p>Add your own {title.t
 // One [label, value] pair per line, with empty values left out
 function detailLines(details = {}) {
   const label = k => (k === 'num_people' ? 'Travellers' : k[0].toUpperCase() + k.slice(1).replace('_', ' '))
-  return Object.entries(details).flatMap(([key, value]) => {
+  const lines = Object.entries(details).flatMap(([key, value]) => {
     if (!value) return []
     // The home page form packs several "Label: value" lines into "details"
     if (key === 'details') return String(value).split('\n').map(line => {
@@ -342,6 +342,13 @@ function detailLines(details = {}) {
       return rest.length ? [k, rest.join(': ')] : ['Note', line]
     })
     return [[label(key), String(value)]]
+  })
+  const seen = new Set()
+  return lines.filter(([key]) => {
+    const normalized = key.toLowerCase()
+    if (seen.has(normalized)) return false
+    seen.add(normalized)
+    return true
   })
 }
 export function Admin() {
@@ -365,7 +372,32 @@ export function Admin() {
       <h1 className="text-4xl font-extrabold">Admin</h1>
       <p role="status" className="text-right text-xl font-bold text-[#10153f]">{msg}</p>
     </div>
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div className="min-w-0">
+    {rows.length > 0 && <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white">
+      <table className="w-full min-w-[36rem] table-fixed border-collapse text-left text-sm">
+        <colgroup>
+          <col className="w-[10%]" />
+          <col className="w-[15%]" />
+          <col className="w-[30%]" />
+          <col className="w-[15%]" />
+          <col className="w-[30%]" />
+        </colgroup>
+        <thead className="bg-[#10153f] text-white"><tr>{['Type', 'Name', 'Email', 'Phone', 'Details'].map(h => <th key={h} className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
+        <tbody>{rows.map(r => {
+          const details = detailLines(r.details)
+          const service = details.find(([key]) => key.toLowerCase() === 'service')?.[1]
+          return <tr key={r.id} className="border-t border-slate-200 align-top even:bg-slate-50">
+            <td className="px-3 py-3 capitalize">{service || (r.kind === 'trip' ? 'Travel' : r.kind)}</td>
+            <td className="break-words px-3 py-3 font-semibold">{r.name}</td>
+            <td className="break-words px-3 py-3">{r.email}</td>
+            <td className="whitespace-nowrap px-3 py-3">{r.phone}</td>
+            <td className="px-3 py-3">{details.filter(([key]) => key.toLowerCase() !== 'service').map(([k, v], i) => <div key={i}><b>{k}:</b> {v}</div>)}</td>
+          </tr>
+        })}</tbody>
+      </table>
+    </div>}
+    </div>
     <div>
     <form onSubmit={e => add(e, 'destinations')} className="mb-8 grid gap-3">{inputs(['name', 'country', 'description', 'image_url', 'price', 'months', 'tags'])}
       <div className="text-sm leading-relaxed">
@@ -374,20 +406,6 @@ export function Admin() {
         <span className="block"><strong>Travel tags:</strong> {TAGS.join(', ')}.</span>
       </div><button className="btn">Add destination</button></form>
     <form onSubmit={e => add(e, 'guides')} className="mb-8 grid gap-3">{inputs(['title', 'body'])}<button className="btn">Add guide</button></form>
-    </div>
-    <div className="min-w-0">
-    {rows.length > 0 && <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white">
-      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-        <thead className="bg-[#10153f] text-white"><tr>{['Type', 'Name', 'Email', 'Phone', 'Details'].map(h => <th key={h} className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
-        <tbody>{rows.map(r => <tr key={r.id} className="border-t border-slate-200 align-top even:bg-slate-50">
-          <td className="px-3 py-3 capitalize">{r.kind}</td>
-          <td className="px-3 py-3 font-semibold">{r.name}</td>
-          <td className="break-all px-3 py-3">{r.email}</td>
-          <td className="whitespace-nowrap px-3 py-3">{r.phone}</td>
-          <td className="px-3 py-3">{detailLines(r.details).map(([k, v], i) => <div key={i}><b>{k}:</b> {v}</div>)}</td>
-        </tr>)}</tbody>
-      </table>
-    </div>}
     </div>
     </div>
   </section>
