@@ -63,7 +63,7 @@ export function EnquiryForm({ kind, fields = [], defaults = {} }) {
       <input className="field" name="phone" placeholder="Phone / WhatsApp" />
       {fields.map(([n, label, type = 'text']) => <label key={n} className="text-sm">{label}<input className="field" name={n} type={type} defaultValue={defaults[n]} required /></label>)}
       <textarea className="field sm:col-span-2" name="message" placeholder="Anything else?" rows="3" />
-      <button className="btn sm:col-span-2">Send Enquiry</button>
+      <button className="btn sm:col-span-2">Send enquiry</button>
       <p role="status">{msg}</p>
     </form>
   )
@@ -82,7 +82,7 @@ export function Cards({ path }) {
           <div className="p-5">
             <h3 className="text-xl font-bold">{d.name}, {d.country}</h3>
             <p className="my-2 text-slate-600">{d.description}</p>
-            <Link to={`/contact?trip=${encodeURIComponent(d.name)}`} className="brand-bg mt-2 inline-block rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg">Send Enquiry For Price</Link>
+            <Link to={`/contact?trip=${encodeURIComponent(d.name)}`} className="cap brand-bg mt-2 inline-block rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg">Send Enquiry for price</Link>
           </div>
         </article>
       ))}

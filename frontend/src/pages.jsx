@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FaGlobe, FaCompass, FaCalendarCheck, FaTimes, FaArrowRight, FaMapMarkedAlt, FaHeadset, FaTags, FaPaperPlane, FaPlane, FaInfoCircle, FaShieldAlt, FaPlaneDeparture, FaSpinner, FaWhatsapp, FaPhoneAlt, FaEnvelope, FaClock, FaLock } from 'react-icons/fa'
 import { api, useApi, Cards, EnquiryForm, TAGS } from './lib'
-import { useAuth } from './auth'
 
 const Page = ({ title, children }) => <section className="wrap"><h1 className="mb-6 text-4xl font-extrabold">{title}</h1>{children}</section>
 
@@ -66,7 +65,7 @@ export function Home() {
     <section className="shell py-16 text-center">
       <h2 className="mb-4 text-3xl font-bold">Ready to Start Your Journey?</h2>
       <p className="mb-6 text-xl">Contact us today and let's plan your dream vacation</p>
-      <Link to="/contact" className="btn-explore">Get In Touch <FaPaperPlane className="ms-2 inline" /></Link>
+      <Link to="/contact" className="btn-explore">Get in Touch <FaPaperPlane className="ms-2 inline" /></Link>
     </section>
   </>)
 }
@@ -80,7 +79,7 @@ export function Destinations() {
     <div className="shell py-16">
       {name && <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:justify-between rounded-lg border-s-4 border-[#14213d] bg-[#f7f1e1] px-4 py-4 sm:px-8 sm:py-6">
         <span className="flex items-center gap-2"><FaCalendarCheck />Showing best destinations for <b className="text-[#14213d]">{name}</b></span>
-        <button onClick={() => setParams({})} className="flex items-center gap-1 font-semibold text-[#9a7416]"><FaTimes />Clear Filter</button>
+        <button onClick={() => setParams({})} className="flex items-center gap-1 font-semibold text-[#9a7416]"><FaTimes />Clear filter</button>
       </div>}
       <Cards key={query} path={'/destinations?' + query} />
       <h2 className="mb-4 mt-12 text-2xl font-bold">Ask about a trip</h2>
@@ -149,7 +148,7 @@ function Trending() {
             <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
             <span className="absolute inset-x-4 bottom-4">
               <span className="block text-2xl font-bold sm:text-3xl">{city}</span>
-              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur sm:text-sm">Send Enquiry for Best Fare <FaArrowRight className="text-[10px]" /></span>
+              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur sm:text-sm">Send Enquiry for best fare <FaArrowRight className="text-[10px]" /></span>
             </span>
           </button>
         ))}
@@ -175,7 +174,7 @@ function FlightEnquiry() {
     setState({ sending: true, msg: '' })
     try {
       await api('/enquiries', { kind: 'flight', name, email, phone, details: { destination: `Flight: ${from.trim()} → ${to.trim()}`, travel_date, num_people, message } })
-      form.current.reset()
+      form.current.reset(); setTo('')
       setState({ sending: false, msg: 'Thank you! We will get back to you with a better fare soon.' })
     } catch (err) { setState({ sending: false, msg: err.message }) }
   }
@@ -189,7 +188,7 @@ function FlightEnquiry() {
           <p className="max-w-[480px] text-white/85">Tell us your route and dates - our team will hunt down a better fare for you, no extra charge.</p>
         </div>
         <button onClick={() => setOpen(!open)} aria-expanded={open} className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 py-3.5 font-bold text-[#9a7416] transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto">
-          <FaPlaneDeparture />Get A Cheaper Flight</button>
+          <FaPlaneDeparture />Get a Cheaper Flight</button>
       </div>
       {open && (
         <form ref={form} onSubmit={submit} className="mt-5 grid gap-4 rounded-[20px] bg-white p-5 shadow-xl sm:p-8 md:grid-cols-6">
@@ -205,7 +204,7 @@ function FlightEnquiry() {
           <label className={`md:col-span-6 ${label}`}>Anything else? (preferred airline, timing, budget...)<textarea name="message" rows="2" maxLength={1000} className={`${input} mt-1.5 font-normal`} /></label>
           <div className="md:col-span-6">
             <button disabled={state.sending} className="brand-bg inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70">
-              {state.sending ? <><FaSpinner className="animate-spin" />Sending...</> : <><FaPaperPlane />Find Me A Cheaper Flight</>}</button>
+              {state.sending ? <><FaSpinner className="animate-spin" />Sending...</> : <><FaPaperPlane />Find Me a Cheaper Flight</>}</button>
             <p role="status" className="mt-3">{state.msg}</p>
           </div>
         </form>
@@ -309,7 +308,7 @@ export function Contact() {
             <span className="block text-end text-sm font-normal text-slate-400">{count} / 1000</span>
           </Field>
         </Group>
-        <button disabled={busy} className="brand-bg mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-lg font-semibold text-white disabled:opacity-60"><FaPaperPlane />{busy ? 'Submitting Your Enquiry…' : 'Submit Enquiry'}</button>
+        <button disabled={busy} className="brand-bg mt-4 flex w-full items-center justify-center gap-2 rounded-full py-4 text-lg font-semibold text-white disabled:opacity-60"><FaPaperPlane />{busy ? 'Submitting your Enquiry…' : 'Submit Enquiry'}</button>
         <p role="status" className="mt-3 text-center font-medium">{msg}</p>
         <p className="mt-2 text-center text-slate-500"><FaLock className="me-2 inline" />Your information is safe and will only be used to plan your trip</p>
       </form>
@@ -347,13 +346,9 @@ function detailLines(details = {}) {
 }
 export function Admin() {
   const [rows, setRows] = useState([])
-  const [msg, setMsg] = useState('Loading enquiries…')
-  const { logout } = useAuth()
-  useEffect(() => {
-    api('/admin/enquiries')
-      .then(r => { setRows(r); setMsg(`${r.length} ${r.length === 1 ? 'Enquiry' : 'Enquiries'}`) })
-      .catch(e => setMsg(e.message))
-  }, [])
+  const [msg, setMsg] = useState('Loading…')
+  const load = () => api('/admin/enquiries').then(r => { setRows(r); setMsg(`${r.length} ${r.length === 1 ? 'Enquiry' : 'Enquiries'}`) }).catch(e => setMsg(e.message))
+  useEffect(() => { load() }, [])
   async function add(e, type) {
     e.preventDefault()
     const form = e.target, d = Object.fromEntries(new FormData(form))
@@ -365,27 +360,24 @@ export function Admin() {
     try { await api('/admin/' + type, d); form.reset(); setMsg('Saved') } catch (err) { setMsg(err.message) }
   }
   const inputs = names => names.map(n => <input key={n} name={n} placeholder={n} className="field" required={n !== 'image_url'} />)
-  return <section className="mx-auto w-full max-w-[100rem] px-4 py-12 sm:px-8 lg:px-[60px]">
-    <div className="mb-6 flex items-center justify-between">
+  return <section className="mx-auto w-full max-w-[100rem] px-[50px] py-12">
+    <div className="mb-6 flex items-center justify-between gap-4">
       <h1 className="text-4xl font-extrabold">Admin</h1>
-      <button type="button" className="btn" onClick={logout}>Log Out</button>
+      <p role="status" className="text-right text-xl font-bold text-[#10153f]">{msg}</p>
     </div>
-    <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
     <div>
     <form onSubmit={e => add(e, 'destinations')} className="mb-8 grid gap-3">{inputs(['name', 'country', 'description', 'image_url', 'price', 'months', 'tags'])}
-      <small>
-        <span className="block"><strong>Available months:</strong> enter numbers separated by commas (1 = January, 12 = December).</span>
+      <div className="text-sm leading-relaxed">
+        <span className="block"><strong>Available months:</strong> Enter month numbers separated by commas:</span>
+        <span className="block">1 = January, 2 = February, 12 = December.</span>
         <span className="block"><strong>Travel tags:</strong> {TAGS.join(', ')}.</span>
-      </small><button className="btn">Add Destination</button></form>
-    <form onSubmit={e => add(e, 'guides')} className="mb-8 grid gap-3">{inputs(['title', 'body'])}<button className="btn">Add Guide</button></form>
+      </div><button className="btn">Add destination</button></form>
+    <form onSubmit={e => add(e, 'guides')} className="mb-8 grid gap-3">{inputs(['title', 'body'])}<button className="btn">Add guide</button></form>
     </div>
     <div className="min-w-0">
-    <p role="status" className="my-4 text-right text-xl font-bold text-[#10153f]">{msg}</p>
     {rows.length > 0 && <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white">
-      <table className="w-full min-w-[48rem] table-fixed border-collapse text-left text-sm">
-        <colgroup>
-          <col className="w-[8%]" /><col className="w-[17%]" /><col className="w-[27%]" /><col className="w-[16%]" /><col className="w-[32%]" />
-        </colgroup>
+      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
         <thead className="bg-[#10153f] text-white"><tr>{['Type', 'Name', 'Email', 'Phone', 'Details'].map(h => <th key={h} className="px-3 py-3 font-semibold">{h}</th>)}</tr></thead>
         <tbody>{rows.map(r => <tr key={r.id} className="border-t border-slate-200 align-top even:bg-slate-50">
           <td className="px-3 py-3 capitalize">{r.kind}</td>

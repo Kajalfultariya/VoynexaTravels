@@ -4,13 +4,14 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { T } from './lib'
 import * as P from './pages'
 import { AuthProvider, AdminOnly, Login } from './auth'
+import { Floating } from './layout'
 import { SiteHeader, SiteFooter, HomePage } from './home'
 import './index.css'
 import './home.css'
 
 const TITLES = {
   '/destinations': 'All Destinations', '/flights': 'Search Flights', '/guides': 'Travel Guides', '/contact': 'Contact',
-  '/privacy': 'Privacy Policy', '/terms': 'Terms & Conditions', '/admin': 'Admin', '/login': 'Log in',
+  '/privacy': 'Privacy Policy', '/terms': 'Terms & Conditions', '/admin': 'Admin', '/login': 'Sign In',
 }
 function PageTitle() {
   const { pathname } = useLocation()
@@ -21,6 +22,9 @@ function PageTitle() {
   return null
 }
 
+function Extras() {
+  return ['/', '/admin'].includes(useLocation().pathname) ? null : <Floating />
+}
 function App() {
   const [lang] = useState('en')
   const t = T[lang]
@@ -41,6 +45,7 @@ function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <Extras />
     </BrowserRouter>
   )
 }

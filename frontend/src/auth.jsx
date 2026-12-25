@@ -48,7 +48,7 @@ export function Login({ admin = false }) {
   const register = mode === 'register'
   return (
     <form onSubmit={submit} className="wrap grid max-w-md gap-3">
-      <h1 className="text-3xl font-extrabold">{admin ? 'Admin Login' : register ? 'Create account' : 'Log in'}</h1>
+      <h1 className="text-3xl font-extrabold">{admin ? 'Admin Sign In' : register ? 'Create account' : 'Sign In'}</h1>
       {register && <input className="field" name="name" placeholder="Full name" required />}
       <input className="field" name="email" type="email" placeholder="Email" required />
       <div className="relative">
@@ -58,7 +58,7 @@ export function Login({ admin = false }) {
           {showPassword ? <FaEyeSlash /> : <FaEye />}
         </button>
       </div>
-      <button className="btn">{register ? 'Create Account' : 'Log In'}</button>
+      <button className="btn">{register ? 'Create Account' : 'Sign In'}</button>
       <button type="button" className={register ? 'underline' : 'hidden'} onClick={() => { setMode(register ? 'login' : 'register'); setMsg('') }}>
         {register ? 'I Already Have An Account' : 'Create A New Account'}
       </button>

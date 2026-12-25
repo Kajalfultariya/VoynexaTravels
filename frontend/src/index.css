@@ -23,9 +23,20 @@ main > section.brand-bg > :nth-child(3) { animation-delay: .3s; }
 main > section.brand-bg > :nth-child(4) { animation-delay: .45s; }
 main > section.brand-bg > :nth-child(5) { animation-delay: .6s; }
 
+/* Floating button effects */
+button[aria-label="Plan by season"], button[aria-label="Plan by season"] + button, a[aria-label="Chat on WhatsApp"] { transition: translate .25s, scale .25s, box-shadow .25s, filter .25s; }
+button[aria-label="Plan by season"] { animation: ring-purple 2s infinite; }
+button[aria-label="Plan by season"]:hover { scale: 1.12; filter: brightness(1.12); }
+button[aria-label="Plan by season"] svg { transition: rotate .25s; }
+button[aria-label="Plan by season"]:hover svg { rotate: -12deg; }
+button[aria-label="Plan by season"] + button:hover { translate: 4px -2px; box-shadow: 0 12px 24px rgb(20 33 61 / .35); }
+a[aria-label="Chat on WhatsApp"] { animation: ring-green 2s infinite; }
+a[aria-label="Chat on WhatsApp"]:hover { scale: 1.12; filter: brightness(1.08); }
+
 @keyframes shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @keyframes drift { to { translate: 3rem 2rem; scale: 1.2; } }
 @keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes ring-purple { from { box-shadow: 0 0 0 0 rgb(212 175 55 / .55); } 70%, to { box-shadow: 0 0 0 14px rgb(212 175 55 / 0); } }
 @keyframes ring-green { from { box-shadow: 0 0 0 0 rgb(37 211 102 / .55); } 70%, to { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,3 +102,6 @@ header nav > div > :is(a, button) { font-size: 1.2rem; }
 
 /* Larger text on the other pages */
 html { font-size: 112.5%; }
+
+/* Title Case on every button */
+button:not(.service):not(.dest), .btn, .cta, .cap, [class*="btn-"], .vx .service .action, .vx .dest b { text-transform: capitalize; }

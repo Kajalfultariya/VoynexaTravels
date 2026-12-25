@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { FaPlaneDeparture, FaSearch, FaGlobe, FaPhoneAlt, FaEnvelope, FaFacebook, FaInstagram, FaTwitter, FaTimes, FaBars, FaCheck, FaChevronDown } from 'react-icons/fa'
-import { T, LANGS } from './lib'
+import { FaPlaneDeparture, FaSearch, FaGlobe, FaPhoneAlt, FaEnvelope, FaFacebook, FaInstagram, FaTwitter, FaCalendarAlt, FaWhatsapp, FaTimes, FaBars, FaCompass, FaArrowRight, FaCheck, FaChevronDown } from 'react-icons/fa'
+import { T, LANGS, MONTHS, TAGS } from './lib'
 import { useAuth } from './auth'
 
 const env = import.meta.env
@@ -63,8 +63,8 @@ export function Header({ lang, setLang }) {
         <div onClick={e => e.target.closest('a') && setMenu(false)} className={`${menu ? 'flex' : 'hidden'} order-last w-full flex-col items-start gap-4 font-medium xl:order-none xl:ms-auto xl:flex xl:w-auto xl:shrink-0 xl:flex-row xl:items-center xl:gap-5 xl:whitespace-nowrap`}>
           {['Home', 'Destinations', 'Flights', 'Guides', 'Contact'].map(n => <NavLink key={n} end to={n === 'Home' ? '/' : '/' + n.toLowerCase()}>{t[n]}</NavLink>)}
           {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
-          {/* Log in tab hidden for now. To show it again, replace the next line with: user ? <button onClick={logout}>Log out</button> : <NavLink to="/login">Log in</NavLink> */}
-          {user && <button onClick={logout}>Log out</button>}
+          {/* Sign in tab hidden for now. To show it again, replace the next line with: user ? <button onClick={logout}>Sign Out</button> : <NavLink to="/login">Sign In</NavLink> */}
+          {user && <button onClick={logout}>Sign Out</button>}
           <LanguageMenu lang={lang} setLang={setLang} />
         </div>
       </nav>
@@ -105,4 +105,45 @@ export function Footer() {
       </div>
     </footer>
   )
+}
+
+export function Floating() {
+  const [open, setOpen] = useState(false)
+  const [month, setMonth] = useState(0)
+  const [tag, setTag] = useState('')
+  const go = useNavigate()
+  useEffect(() => {
+    const esc = e => e.key === 'Escape' && setOpen(false)
+    addEventListener('keydown', esc)
+    return () => removeEventListener('keydown', esc)
+  }, [])
+  const chip = on => `border-2 font-medium ${on ? 'brand-bg border-transparent text-white' : 'border-[#eadfbe] bg-white text-slate-600 hover:border-[#9a7416]'}`
+  return (<>
+    {open && (
+      <div onClick={e => e.target === e.currentTarget && setOpen(false)} className="fixed inset-0 z-30 flex overflow-y-auto bg-black/50 p-4">
+        <div role="dialog" aria-modal="true" aria-label="Find your perfect season" className="m-auto w-full max-w-[500px] overflow-hidden rounded-2xl bg-white text-slate-700 shadow-2xl">
+          <div className="brand-bg flex items-center justify-between px-4 py-4 text-white">
+            <h3 className="flex items-center gap-2 text-xl font-medium"><FaCompass />Find Your Perfect Season</h3>
+            <button onClick={() => setOpen(false)} aria-label="Close" className="text-2xl text-white/70 hover:text-white"><FaTimes /></button>
+          </div>
+          <div className="p-4">
+            <p className="mb-3 mt-1 font-semibold">When are you planning to travel?</p>
+            <div className="grid grid-cols-4 gap-2">{MONTHS.map((m, i) =>
+              <button key={m} aria-pressed={month === i + 1} onClick={() => setMonth(i + 1)} className={`rounded-xl py-2.5 text-sm ${chip(month === i + 1)}`}>{m}</button>)}</div>
+            <p className="mb-3 mt-6 font-semibold">What matters most to you? <span className="text-sm font-normal">(optional)</span></p>
+            <div className="flex flex-wrap gap-2.5">{['☀️ Best Weather', '💰 Budget Deals', '🏄 Water Activities', '🎭 Festivals'].map((l, i) =>
+              <button key={l} aria-pressed={tag === TAGS[i]} onClick={() => setTag(tag === TAGS[i] ? '' : TAGS[i])} className={`rounded-full px-5 py-2 text-sm ${chip(tag === TAGS[i])}`}>{l}</button>)}</div>
+            <button disabled={!month} className="brand-bg mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 font-semibold text-white disabled:opacity-50"
+              onClick={() => { setOpen(false); go(`/destinations?month=${month}&tag=${tag}`) }}>Show My Destinations <FaArrowRight /></button>
+          </div>
+        </div>
+      </div>
+    )}
+    <div className="fixed bottom-4 left-3 z-20 flex items-center gap-2 sm:left-6 sm:gap-3">
+      <button onClick={() => setOpen(!open)} aria-label="Plan by season" className="brand-bg grid size-12 sm:size-[62px] place-items-center rounded-full text-2xl text-white shadow-[0_0_0_6px_rgba(11,20,40,.2)]"><FaCalendarAlt /></button>
+      <button onClick={() => setOpen(!open)} className="rounded-full bg-white px-3 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-semibold text-[#14213d] shadow-lg">🌍 Plan by Season</button>
+    </div>
+    <a href={`https://wa.me/${env.VITE_WHATSAPP}?text=${encodeURIComponent("Hi Voynexa, I'm interested in planning a trip")}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
+      className="fixed bottom-4 right-3 z-20 grid size-12 sm:right-4 sm:size-[60px] place-items-center rounded-full bg-[#25d366] text-3xl text-white shadow-xl"><FaWhatsapp /></a>
+  </>)
 }

@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api } from './lib'
+import { useAuth } from './auth'
 
 const PHONE = import.meta.env.VITE_PHONE || '+917600701956'
 const MAIL = (import.meta.env.VITE_EMAIL || 'info@voynexa.com').trim()
 const NAV = [['Home', 'home'], ['Services', 'services'], ['Destinations', 'destinations'], ['About us', 'about'], ['Contact', 'enquiry']]
 const SERVICES = [
-  ['Flights', '✈', 'Flight Tickets', 'Domestic and international flights, planned for your timing and budget.'],
-  ['Hotels', '▣', 'Hotel Bookings', 'Find comfortable stays, premium resorts and city hotels.'],
-  ['Holidays', '☀', 'Tour Packages', 'Customized domestic and international holiday experiences.'],
-  ['Visa', '▤', 'Visa Assistance', 'Application guidance and document preparation support.'],
-  ['Passport', '▥', 'Passport Services', 'New passport, renewal, Tatkaal, corrections and appointment assistance.'],
-  ['Rail & Bus', '▦', 'Railway & Bus', 'Assistance with domestic rail and bus travel planning.'],
-  ['Forex', '₹', 'Currency Exchange', 'Currency exchange assistance through appropriate authorized providers.'],
+  ['Flights', '✈', 'Flight tickets', 'Domestic and international flights, planned for your timing and budget.'],
+  ['Hotels', '▣', 'Hotel bookings', 'Find comfortable stays, premium resorts and city hotels.'],
+  ['Holidays', '☀', 'Tour packages', 'Customized domestic and international holiday experiences.'],
+  ['Visa', '▤', 'Visa assistance', 'Application guidance and document preparation support.'],
+  ['Passport', '▥', 'Passport services', 'New passport, renewal, Tatkaal, corrections and appointment assistance.'],
+  ['Rail & Bus', '▦', 'Railway & bus', 'Assistance with domestic rail and bus travel planning.'],
+  ['Forex', '₹', 'Currency exchange', 'Currency exchange assistance through appropriate authorized providers.'],
 ]
 // [label, placeholder, type]
 const FORMS = {
@@ -39,23 +40,28 @@ function Go({ to, onClick, ...props }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const admin = useLocation().pathname === '/admin'
+  const navigate = useNavigate()
+  const { user, logout } = useAuth()
   return (<div className="vx vx-top">
     <div className="topbar"><div className="wrap"><span>Domestic &amp; International Travel Services</span><span>Voynexa Enterprise · Ahmedabad, India</span></div></div>
     <header className="header"><div className="wrap nav">
-      <Go to="home" aria-label="Voynexa Enterprise home"><img className="logo" src="/assets/logo.png" alt="Voynexa Enterprise" /></Go>
-      <nav className={`links${open ? ' open' : ''}`}>{NAV.map(([n, id]) => <Go key={id} to={id} onClick={() => setOpen(false)}>{n}</Go>)}</nav>
-      <Go className="cta" to="enquiry">Plan My Journey</Go>
-      <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>
+      <Go to="home" aria-label="Voynexa Enterprise home"><img className="logo" src="/assets/voynexa-logo.jpg" alt="Voynexa Enterprise" /></Go>
+      {!admin && <nav className={`links${open ? ' open' : ''}`}>{NAV.map(([n, id]) => <Go key={id} to={id} onClick={() => setOpen(false)}>{n}</Go>)}</nav>}
+      {!admin && <Go className="cta" to="enquiry">Plan my journey</Go>}
+      {!admin && <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>}
+      {admin && user?.role === 'admin' && <button type="button" className="cta" onClick={() => { logout(); navigate('/') }}>Sign Out</button>}
     </div></header>
   </div>)
 }
 
 export function SiteFooter() {
+  const admin = useLocation().pathname === '/admin'
   return (<footer className="vx vx-foot"><div className="wrap">
     <div className="footer-top">
       <div><strong>VOYNEXA <span className="gold">ENTERPRISE</span></strong><p>Domestic &amp; international travel services · Ahmedabad, India</p>
         <p><a href={`tel:${PHONE}`}>{PHONE}</a> · <a href={`mailto:${MAIL}`}>{MAIL}</a> · <a href="https://www.voynexa.com">www.voynexa.com</a></p></div>
-      <div className="footer-links"><Go to="services">Services</Go><Go to="destinations">Destinations</Go><Go to="enquiry">Enquiry</Go></div>
+      {!admin && <div className="footer-links"><Go to="services">Services</Go><Go to="destinations">Destinations</Go><Go to="enquiry">Enquiry</Go></div>}
     </div>
     <div className="footer-bottom"><span>© 2026 Voynexa Enterprise.</span><span>Rates subject to availability.</span></div>
   </div></footer>)
@@ -66,6 +72,7 @@ export function HomePage() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: 'Flights', destination: '', details: '' })
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const [round, setRound] = useState(0) // changing it empties the quick form
   const { state, key } = useLocation()
   useEffect(() => { if (state?.to) scrollToId(state.to) }, [key])
   const pick = name => { setActive(name); setForm(f => ({ ...f, service: name })) }
@@ -84,9 +91,7 @@ export function HomePage() {
     setBusy(true); setMsg('')
     try {
       await api('/enquiries', { kind: 'trip', name, email, phone, details })
-      setForm({ name: '', email: '', phone: '', service: 'Flights', destination: '', details: '' })
-      setActive('Flights')
-      setMsg('Sent. We will contact you soon.')
+      setForm({ name: '', email: '', phone: '', service: 'Flights', destination: '', details: '' }); setActive('Flights'); setRound(r => r + 1); setMsg('Sent. We will contact you soon.')
     } catch (err) { setMsg(err.message) }
     setBusy(false)
   }
@@ -97,31 +102,33 @@ export function HomePage() {
       <div className="eyebrow">Discover a world of possibilities</div>
       <h1>Every journey.<br /><em>Extraordinary.</em></h1>
       <p>From your first flight to your next unforgettable escape, we help you plan travel that feels truly yours.</p>
-      <Go to="destinations" className="cta">Explore Destinations</Go>
+      <Go to="destinations" className="cta">Explore destinations</Go>
     </div></section>
     <section className="booking wrap" aria-label="Travel service enquiry"><div className="booking-panel">
       <div className="tabs">{SERVICES.map(([n, icon]) => <button key={n} type="button" aria-pressed={active === n} className={`tab${active === n ? ' active' : ''}`} onClick={() => pick(n)}><span className="symbol" aria-hidden="true">{icon}</span>{n}</button>)}</div>
-      <form className="quick" key={active} onSubmit={quick}>
+      <form className="quick" key={active + round} onSubmit={quick}>
         <p className="form-title">{FORMS[active][0]}</p>
         <div className="fields">
           {FORMS[active][1].map(([label, placeholder, type = 'text'], i) => <div className="field" key={label}><label htmlFor={'q' + i}>{label}</label><input id={'q' + i} name={label} type={type} placeholder={placeholder} required={i === 0} /></div>)}
-          <button className="cta">Get Options</button>
+          <button className="cta">Get options</button>
         </div>
         <p className="note">Request personalized options. All rates and availability are confirmed at the time of booking.</p>
       </form>
     </div></section>
     <section className="section" id="services"><div className="wrap">
       {head('Everything for your journey', 'Travel made seamless.', 'One place to plan your trip, book your essentials and get the support you need before you travel.')}
-      <div className="services">{SERVICES.map(([n, icon, title, text]) => <button key={n} className="service" onClick={() => { pick(n); toForm() }}><span className="symbol" aria-hidden="true">{icon}</span><h3>{title}</h3><p>{text}</p><span className="action">Request Assistance</span></button>)}</div>
+      <div className="services">{SERVICES.map(([n, icon, title, text]) => <button key={n} className="service" onClick={() => { pick(n); toForm() }}><span className="symbol" aria-hidden="true">{icon}</span><h3>{title}</h3><p>{text}</p><span className="action">Request assistance</span></button>)}</div>
     </div></section>
+    <section className="showcase"><div className="wrap"><div className="showcase-frame"><img src="/assets/travel-kit.jpg" alt="Voynexa passport cover, travel pouch, luggage tag, pen and boarding pass" width="1600" height="900" loading="lazy" /></div></div></section>
     <section className="destinations" id="destinations"><div className="wrap">
       {head('Find your next escape', 'Explore the world with us.', 'Discover inspiring international and domestic destinations. Each trip can be tailored around your dates and preferences.')}
-      <div className="dest-grid">{PLACES.map(([n, text, where = 'International']) => <button key={n} className="dest" onClick={() => { setActive('Holidays'); setForm(f => ({ ...f, service: 'Holidays', destination: n })); toForm() }}><span>{where}</span><div><h3>{n}</h3><p>{text}</p></div><b>Plan A Trip</b></button>)}</div>
+      <div className="dest-grid">{PLACES.map(([n, text, where = 'International']) => <button key={n} className="dest" onClick={() => { setActive('Holidays'); setForm(f => ({ ...f, service: 'Holidays', destination: n })); toForm() }}><span>{where}</span><div><h3>{n}</h3><p>{text}</p></div><b>Plan a trip</b></button>)}</div>
     </div></section>
     <section className="section" id="about"><div className="wrap about">
       <div><div className="small-title">About Voynexa Enterprise</div><h2>Travel with confidence.</h2>
         <p>Voynexa Enterprise helps you navigate the details of domestic and international travel — from choosing your ideal destination to arranging the essentials of your journey.</p>
-        <Go to="enquiry" className="cta">Speak To Us</Go></div>
+        <Go to="enquiry" className="cta">Speak to us</Go></div>
+      <img className="about-img" src="/assets/office.jpg" alt="Voynexa Enterprise logo on an office reception wall" width="1600" height="900" loading="lazy" />
       <div className="benefits">{[['Tailored journeys', 'Travel plans built around your needs.'], ['Complete assistance', 'Flights, stays, packages and documentation.'], ['Clear quotations', 'Review inclusions and conditions before booking.'], ['Domestic & global', 'Options across India and beyond.']].map(([a, b]) => <div className="benefit" key={a}><strong>{a}</strong><span>{b}</span></div>)}</div>
     </div></section>
     <section className="section enquiry" id="enquiry"><div className="wrap enquiry-grid">
@@ -133,7 +140,7 @@ export function HomePage() {
         <div className="field"><label htmlFor="service">Service</label><select id="service" name="service" value={form.service} onChange={set}>{SERVICES.map(([n, , title]) => <option key={n} value={n}>{title}</option>)}</select></div>
         <div className="full">{input('destination', 'Destination / route', { placeholder: 'Where to?' })}</div>
         <div className="field full"><label htmlFor="details">Your requirements</label><textarea id="details" name="details" value={form.details} onChange={set} placeholder="Dates, travellers, budget and other details" /></div>
-        <button className="cta" disabled={busy}>{busy ? 'Sending…' : 'Send Enquiry'}</button>
+        <button className="cta" disabled={busy}>{busy ? 'Sending…' : 'Send enquiry'}</button>
         {msg && <div className="status" role="status">{msg}</div>}
       </form>
     </div></section>
