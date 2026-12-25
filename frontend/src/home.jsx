@@ -84,7 +84,9 @@ export function HomePage() {
     setBusy(true); setMsg('')
     try {
       await api('/enquiries', { kind: 'trip', name, email, phone, details })
-      setForm({ ...form, destination: '', details: '' }); setMsg('Sent. We will contact you soon.')
+      setForm({ name: '', email: '', phone: '', service: 'Flights', destination: '', details: '' })
+      setActive('Flights')
+      setMsg('Sent. We will contact you soon.')
     } catch (err) { setMsg(err.message) }
     setBusy(false)
   }
