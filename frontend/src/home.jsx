@@ -46,7 +46,7 @@ export function SiteHeader() {
   return (<div className="vx vx-top">
     <div className="topbar"><div className="wrap"><span>Domestic &amp; International Travel Services</span><span>Voynexa Enterprise · Ahmedabad, India</span></div></div>
     <header className="header"><div className="wrap nav">
-      <Go to="home" aria-label="Voynexa Enterprise home"><img className="logo" src="/assets/voynexa-logo.jpg" alt="Voynexa Enterprise" /></Go>
+      <Go to="home" className="brand" aria-label="Voynexa Enterprise home"><img className="logo" src="/assets/voynexa-logo.jpg" alt="Voynexa Enterprise" /><span className="tagline">Connecting Dreams to Reality</span></Go>
       {!admin && <nav className={`links${open ? ' open' : ''}`}>{NAV.map(([n, id]) => <Go key={id} to={id} onClick={() => setOpen(false)}>{n}</Go>)}</nav>}
       {!admin && <Go className="cta" to="enquiry">Plan my journey</Go>}
       {!admin && <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>}
@@ -119,7 +119,7 @@ export function HomePage() {
       {head('Everything for your journey', 'Travel made seamless.', 'One place to plan your trip, book your essentials and get the support you need before you travel.')}
       <div className="services">{SERVICES.map(([n, icon, title, text]) => <button key={n} className="service" onClick={() => { pick(n); toForm() }}><span className="symbol" aria-hidden="true">{icon}</span><h3>{title}</h3><p>{text}</p><span className="action">Request assistance</span></button>)}</div>
     </div></section>
-    <section className="showcase"><div className="wrap"><div className="showcase-frame"><img src="/assets/travel-kit.jpg" alt="Voynexa passport cover, travel pouch, luggage tag, pen and boarding pass" width="1600" height="900" loading="lazy" /></div></div></section>
+    <section className="showcase"><div className="wrap"><h2>Explore the World, We Handle the Rest</h2></div></section>
     <section className="destinations" id="destinations"><div className="wrap">
       {head('Find your next escape', 'Explore the world with us.', 'Discover inspiring international and domestic destinations. Each trip can be tailored around your dates and preferences.')}
       <div className="dest-grid">{PLACES.map(([n, text, where = 'International']) => <button key={n} className="dest" onClick={() => { setActive('Holidays'); setForm(f => ({ ...f, service: 'Holidays', destination: n })); toForm() }}><span>{where}</span><div><h3>{n}</h3><p>{text}</p></div><b>Plan a trip</b></button>)}</div>
@@ -128,7 +128,6 @@ export function HomePage() {
       <div><div className="small-title">About Voynexa Enterprise</div><h2>Travel with confidence.</h2>
         <p>Voynexa Enterprise helps you navigate the details of domestic and international travel — from choosing your ideal destination to arranging the essentials of your journey.</p>
         <Go to="enquiry" className="cta">Speak to us</Go></div>
-      <img className="about-img" src="/assets/office.jpg" alt="Voynexa Enterprise logo on an office reception wall" width="1600" height="900" loading="lazy" />
       <div className="benefits">{[['Tailored journeys', 'Travel plans built around your needs.'], ['Complete assistance', 'Flights, stays, packages and documentation.'], ['Clear quotations', 'Review inclusions and conditions before booking.'], ['Domestic & global', 'Options across India and beyond.']].map(([a, b]) => <div className="benefit" key={a}><strong>{a}</strong><span>{b}</span></div>)}</div>
     </div></section>
     <section className="section enquiry" id="enquiry"><div className="wrap enquiry-grid">
@@ -141,6 +140,7 @@ export function HomePage() {
         <div className="full">{input('destination', 'Destination / route', { placeholder: 'Where to?' })}</div>
         <div className="field full"><label htmlFor="details">Your requirements</label><textarea id="details" name="details" value={form.details} onChange={set} placeholder="Dates, travellers, budget and other details" /></div>
         <button className="cta" disabled={busy}>{busy ? 'Sending…' : 'Send enquiry'}</button>
+        <p className="full promise">Top-tier experience without the top-tier price tag.</p>
         {msg && <div className="status" role="status">{msg}</div>}
       </form>
     </div></section>

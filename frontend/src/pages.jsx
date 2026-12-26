@@ -370,10 +370,10 @@ export function Admin() {
   return <section className="mx-auto w-full max-w-[100rem] px-[50px] py-12">
     <div className="mb-6 flex items-center justify-between gap-4">
       <h1 className="text-4xl font-extrabold">Admin</h1>
-      <p role="status" className="text-right text-xl font-bold text-[#10153f]">{msg}</p>
     </div>
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
     <div className="min-w-0">
+    <p role="status" className="mb-2 text-right text-xl font-bold text-[#10153f]">{msg}</p>
     {rows.length > 0 && <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white">
       <table className="w-full min-w-[36rem] table-fixed border-collapse text-left text-sm">
         <colgroup>

@@ -55,8 +55,20 @@ html{scroll-padding-top:85px;scroll-behavior:smooth}
 @media(max-width:380px){.vx h1,.vx h2,.vx h3,.vx p{overflow-wrap:anywhere}.vx .hero h1{font-size:38px}.vx .enquiry-grid>*,.vx .about>*{min-width:0}}
 @media(max-width:380px){.vx .benefits{grid-template-columns:1fr}}
 @media(min-width:1001px){.vx .wrap{max-width:none;padding:0 max(9.2vw,calc((100% - 1600px)/2))}}
-.vx .showcase{padding:0 0 75px}.vx .showcase .wrap{max-width:1400px;padding-inline:0}.vx .showcase-frame{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 14px 34px rgb(16 21 63 / .18);transition:transform .35s ease,box-shadow .35s ease}.vx .showcase-frame img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .35s ease}.vx .showcase-frame:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgb(16 21 63 / .24)}.vx .showcase-frame:hover img{filter:saturate(1.08)}.vx .about-img{display:block;width:100%;height:auto;border-radius:10px}
-.vx .about .benefits{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
-@media(max-width:1000px){.vx .about .benefits{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.vx .showcase{padding-bottom:55px}.vx .showcase .wrap{padding-inline:14px}}
+.vx .showcase{padding:0 0 75px}.vx .showcase h2{margin:0;text-align:center;text-wrap:balance}
+
+
+@media(max-width:720px){.vx .showcase{padding-bottom:55px}}
 @media(max-width:380px){.vx .about .benefits{grid-template-columns:1fr}}
+.vx .brand{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.vx .brand .logo{max-height:54px}
+.vx .tagline{font-size:13px;font-weight:700;letter-spacing:.04em;color:#9b741c;text-align:center}
+.vx .enquiry .promise{margin:0;font-weight:700;color:var(--navy)}
+@media(max-width:720px){.vx .brand .logo{max-height:46px}}
+.vx .services{display:flex;flex-wrap:wrap;justify-content:center}
+.vx .service{flex:0 0 calc((100% - 48px)/4)}
+@media(max-width:1000px){.vx .service{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:720px){.vx .service{flex-basis:calc((100% - 12px)/2)}}
+@media(max-width:380px){.vx .service{flex-basis:100%}}
+.vx .about .cta{text-transform:none}
+.vx #services .section-head p{text-align:justify}
