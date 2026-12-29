@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { api } from './lib'
 import { useAuth } from './auth'
 
@@ -61,7 +61,7 @@ export function SiteFooter() {
     <div className="footer-top">
       <div><strong>VOYNEXA <span className="gold">ENTERPRISE</span></strong><p>Domestic &amp; international travel services · Ahmedabad, India</p>
         <p><a href={`tel:${PHONE}`}>{PHONE}</a> · <a href={`mailto:${MAIL}`}>{MAIL}</a> · <a href="https://www.voynexa.com">www.voynexa.com</a></p></div>
-      {!admin && <div className="footer-links"><Go to="services">Services</Go><Go to="destinations">Destinations</Go><Go to="enquiry">Enquiry</Go></div>}
+      {!admin && <div className="footer-links"><Go to="services">Services</Go><Go to="destinations">Destinations</Go><Go to="enquiry">Enquiry</Go><Link to="/guides">Travel guides</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></div>}
     </div>
     <div className="footer-bottom"><span>© 2026 Voynexa Enterprise.</span><span>Rates subject to availability.</span></div>
   </div></footer>)
@@ -88,6 +88,8 @@ export function HomePage() {
   async function send(e) {
     e.preventDefault()
     const { name, email, phone, ...details } = form
+    const trap = e.target.elements.website.value
+    if (trap) details.website = trap
     setBusy(true); setMsg('')
     try {
       await api('/enquiries', { kind: 'trip', name, email, phone, details })
@@ -132,7 +134,7 @@ export function HomePage() {
     </div></section>
     <section className="section enquiry" id="enquiry"><div className="wrap enquiry-grid">
       <div><div className="small-title">Start planning</div><h2>Where would you like to go?</h2><p>Share your travel preferences and send an enquiry for personalized assistance.</p></div>
-      <form className="enquiry-form" onSubmit={send}>
+      <form className="enquiry-form" onSubmit={send}><input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
         {input('name', 'Full name', { required: true, maxLength: 100, autoComplete: 'name', placeholder: 'Your name' })}
         {input('email', 'Email', { required: true, type: 'email', autoComplete: 'email', placeholder: 'you@example.com' })}
         {input('phone', 'Phone', { type: 'tel', maxLength: 30, autoComplete: 'tel', placeholder: 'Your phone number' })}

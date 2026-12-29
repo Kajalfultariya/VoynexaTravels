@@ -5,6 +5,7 @@ from fastapi import FastAPI, Depends
 from pydantic import BaseModel, Field
 from db import q, init_db, pool
 from auth import router, admin
+from limit import limit
 
 app = FastAPI(title="voynexa API")
 # Website addresses allowed to call this API from the browser
@@ -59,6 +60,9 @@ def guides():
 
 @app.post("/api/enquiries", status_code=201)
 def enquire(e: Enquiry):
+    if e.details.pop("website", ""):  # hidden field that only bots fill in
+        return {"ok": True}
+    limit("enquiry:" + e.email.lower(), 5)
     q("INSERT INTO enquiries(kind,name,email,phone,details) VALUES(%s,%s,%s,%s,%s)",
       (e.kind, e.name, e.email, e.phone, Jsonb(e.details)), False)
     return {"ok": True}

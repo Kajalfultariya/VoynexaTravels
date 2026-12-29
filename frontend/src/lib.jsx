@@ -58,6 +58,7 @@ export function EnquiryForm({ kind, fields = [], defaults = {} }) {
   }
   return (
     <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
       <input className="field" name="name" placeholder="Full name" required />
       <input className="field" name="email" type="email" placeholder="Email" required />
       <input className="field" name="phone" placeholder="Phone / WhatsApp" />

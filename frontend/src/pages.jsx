@@ -170,10 +170,10 @@ function FlightEnquiry() {
   const today = new Date().toISOString().split('T')[0]
   async function submit(e) {
     e.preventDefault()
-    const { name, email, phone, from, to, travel_date, num_people, message } = Object.fromEntries(new FormData(e.target))
+    const { name, email, phone, from, to, travel_date, num_people, message, website = '' } = Object.fromEntries(new FormData(e.target))
     setState({ sending: true, msg: '' })
     try {
-      await api('/enquiries', { kind: 'flight', name, email, phone, details: { destination: `Flight: ${from.trim()} → ${to.trim()}`, travel_date, num_people, message } })
+      await api('/enquiries', { kind: 'flight', name, email, phone, details: { destination: `Flight: ${from.trim()} → ${to.trim()}`, travel_date, num_people, message, website } })
       form.current.reset(); setTo('')
       setState({ sending: false, msg: 'Thank you! We will get back to you with a better fare soon.' })
     } catch (err) { setState({ sending: false, msg: err.message }) }
@@ -191,7 +191,7 @@ function FlightEnquiry() {
           <FaPlaneDeparture />Get a Cheaper Flight</button>
       </div>
       {open && (
-        <form ref={form} onSubmit={submit} className="mt-5 grid gap-4 rounded-[20px] bg-white p-5 shadow-xl sm:p-8 md:grid-cols-6">
+        <form ref={form} onSubmit={submit} className="mt-5 grid gap-4 rounded-[20px] bg-white p-5 shadow-xl sm:p-8 md:grid-cols-6"><input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
           <label className={`md:col-span-3 ${label}`}>Full Name<input name="name" required minLength={2} maxLength={100} className={`${input} mt-1.5 font-normal`} /></label>
           <label className={`md:col-span-3 ${label}`}>Email<input name="email" type="email" required className={`${input} mt-1.5 font-normal`} /></label>
           <label className={`md:col-span-3 ${label}`}>Phone / WhatsApp<input name="phone" placeholder="+91 9876543210" required pattern="\+?[0-9\s\-\(\)]{10,20}" title="10 to 20 digits, with an optional +" className={`${input} mt-1.5 font-normal`} /></label>
@@ -216,16 +216,16 @@ export function Flights() {
   return (<>
     <section className="flights-header">
       <div className="relative z-10 mx-auto max-w-[1320px] px-4">
-        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-[18px] py-1.5 text-[.82rem] font-semibold backdrop-blur"><FaPlane className="text-[#e8c766]" />Compare &amp; Book</span>
-        <h1 className="mb-3 text-3xl font-bold [text-shadow:0_3px_14px_rgb(0_0_0/.25)] sm:text-[2.9rem]">Search Flights</h1>
-        <p className="mx-auto max-w-[560px] text-lg text-white/90">Find the best flight deals across hundreds of airlines, powered by our trusted booking partner</p>
+        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-[18px] py-1.5 text-[.82rem] font-semibold backdrop-blur"><FaPlane className="text-[#e8c766]" />Flight Enquiry</span>
+        <h1 className="mb-3 text-3xl font-bold [text-shadow:0_3px_14px_rgb(0_0_0/.25)] sm:text-[2.9rem]">Flight Enquiries</h1>
+        <p className="mx-auto max-w-[560px] text-lg text-white/90">Tell us your route and dates, and our team will send you fare options</p>
       </div>
     </section>
     <section className="bg-gradient-to-b from-[#f7f6fb] to-white pb-20">
       <div className="shell">
         <div className="relative z-10 -mx-3 -mt-10 rounded-xl bg-white p-2 shadow-[0_20px_50px_rgb(40_25_80/.15)] sm:mx-auto sm:-mt-14 sm:max-w-[1140px] sm:rounded-[20px] sm:p-8"><Trending />{/* flight search hidden: use <FlightWidget /> here to restore it */}</div>
         <div className="mx-auto mt-14 grid max-w-[900px] gap-6 text-center sm:grid-cols-3">
-          {[[FaTags, 'Best Price Search', 'Compares hundreds of airlines and agencies in seconds'], [FaShieldAlt, 'Secure Booking', 'Your booking is handled by a trusted, established partner'], [FaHeadset, 'Need Help?', "Reach us on WhatsApp and we'll help plan your trip"]].map(([Icon, h, t]) =>
+          {[[FaTags, 'Fare Options', 'We look for fares that suit your dates and budget'], [FaShieldAlt, 'Booking Support', 'We confirm the price and terms with you before you pay'], [FaHeadset, 'Need Help?', "Reach us on WhatsApp and we'll help plan your trip"]].map(([Icon, h, t]) =>
             <div key={h} className="p-4"><Icon className="grad-text mx-auto mb-3 text-3xl" /><h4 className="mb-1 font-semibold text-[#333]">{h}</h4><p className="text-sm text-[#777]">{t}</p></div>)}
         </div>
         <FlightEnquiry />
@@ -283,7 +283,7 @@ export function Contact() {
       <p className="mt-4 text-lg">Tell us your travel dreams — we'll craft the perfect journey ✨</p>
     </section>
     <div className="shell grid items-stretch gap-8 py-12 lg:grid-cols-[2fr_1fr]">
-      <form onSubmit={submit} className="min-w-0 rounded-2xl bg-white p-5 shadow-xl sm:p-12">
+      <form onSubmit={submit} className="min-w-0 rounded-2xl bg-white p-5 shadow-xl sm:p-12"><input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} />
         <h2 className="flex items-center gap-3 text-3xl font-semibold"><FaPaperPlane className="shrink-0" />Tell us about your trip</h2>
         <Group title="👤 Your Details">
           {input('name', 'Full Name', { required: true, minLength: 2, maxLength: 100, placeholder: 'e.g., Rohit Sharma' })}
@@ -329,7 +329,35 @@ export function Contact() {
     </div>
   </>)
 }
-export const Legal = ({ title }) => <Page title={title}><p>Add your own {title.toLowerCase()} text here before launch.</p></Page>
+const LEGAL = {
+  'Privacy policy': [
+    ['What we collect', 'The name, email address, phone number and trip details you send through our forms. If you create an account, we also store your name, email and an encrypted (hashed) password.'],
+    ['Why we use it', 'To reply to your enquiry, prepare quotes and arrange the services you ask for.'],
+    ['Who we share it with', 'Airlines, hotels, visa and transport providers when needed for your request, and the companies that host our website and database. We do not sell your information.'],
+    ['Storage in your browser', 'When you sign in, a login token is saved in your browser and removed when you sign out.'],
+    ['Your choices', 'You can ask us to see, correct or delete your information by writing to info@voynexa.com.'],
+  ],
+  'Terms and conditions': [
+    ['Bookings and payment', 'A booking is confirmed only after we send written confirmation and receive the required payment.'],
+    ['Prices', 'Quotes may change until confirmed, depending on airline, hotel and exchange rates.'],
+    ['Cancellations and refunds', 'Charges depend on the airline, hotel and other suppliers, plus our service fee. We will tell you the applicable terms before you pay.'],
+    ['Travel documents', 'Travellers are responsible for valid passports, visas and health documents. Visa approval is decided by the authorities and is not guaranteed.'],
+    ['Third-party services', 'Flights, stays and transport are provided by suppliers under their own terms.'],
+    ['Changes and delays', 'We will help with rebooking, but we do not control delays caused by weather, strikes or government action.'],
+    ['Contact', 'info@voynexa.com, +91 76007 01956'],
+  ],
+}
+export const Legal = ({ title }) => <Page title={title}>{LEGAL[title].map(([h, p]) => <div key={h} className="mb-5"><h2 className="mb-1 text-xl font-semibold">{h}</h2><p>{p}</p></div>)}</Page>
+
+export function NotFound() {
+  useEffect(() => {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'; meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [])
+  return <Page title="Page not found"><Link to="/" className="underline">Back to the home page</Link></Page>
+}
 
 // One [label, value] pair per line, with empty values left out
 function detailLines(details = {}) {

@@ -9,7 +9,7 @@ import './index.css'
 import './home.css'
 
 const TITLES = {
-  '/destinations': 'All Destinations', '/flights': 'Search Flights', '/guides': 'Travel Guides', '/contact': 'Contact',
+  '/destinations': 'All Destinations', '/flights': 'Flight Enquiries', '/guides': 'Travel Guides', '/contact': 'Contact',
   '/privacy': 'Privacy Policy', '/terms': 'Terms & Conditions', '/admin': 'Admin', '/login': 'Sign In',
 }
 function PageTitle() {
@@ -37,7 +37,7 @@ function App() {
           <Route path="/terms" element={<P.Legal title="Terms and conditions" />} />
           <Route path="/admin" element={<AdminOnly><P.Admin /></AdminOnly>} />
           <Route path="/login" element={<Login />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<P.NotFound />} />
         </Routes>
       </main>
       <SiteFooter />

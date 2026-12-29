@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field, field_validator
 from db import q
+from limit import limit
 
 SECRET = os.getenv("JWT_SECRET", "")
 if len(SECRET) < 32:
@@ -63,6 +64,7 @@ def register(d: Register):
 
 @router.post("/login")
 def login(d: Login):
+    limit("login:" + d.email.lower(), 10)
     rows = q("SELECT * FROM users WHERE email=%s", (d.email.lower(),))
     if not rows or not bcrypt.checkpw(d.password.encode(), rows[0]["password_hash"].encode()):
         raise HTTPException(401, "Wrong email or password")
