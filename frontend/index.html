@@ -10,20 +10,26 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "TravelAgency",
         "@id": "https://voynexa.com/#organization",
-        "name": "Voynexa",
+        "name": "Voynexa Enterprise",
         "url": "https://voynexa.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://voynexa.com/assets/voynexa-logo.jpg"
+        "logo": "https://voynexa.com/assets/voynexa-logo.jpg",
+        "image": "https://voynexa.com/assets/voynexa-logo.jpg",
+        "telephone": "+917600701956",
+        "email": "info@voynexa.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
         }
       },
       {
         "@type": "WebSite",
         "@id": "https://voynexa.com/#website",
         "url": "https://voynexa.com/",
-        "name": "Voynexa",
+        "name": "Voynexa Enterprise",
         "publisher": {
           "@id": "https://voynexa.com/#organization"
         }
